@@ -139,9 +139,9 @@ function startWinter(){
  '############',
  '#S...#.....#',
  '#.##.#.###.#',
- '#....#...#.#',
+ '#....#...#*#',
  '####.###.#.#',
- '#....#...#.#',
+ '#..*.#...#.#',
  '#.####.#.#.#',
  '#......#...#',
  '#.######.###',
@@ -149,7 +149,7 @@ function startWinter(){
  '#.##.###*#E#',
  '############'
  ];const [c,x]=makeCanvas(480,480);let px,py,stars,score,won;
- function reset(){px=1;py=1;stars=new Set(['5,9','8,9','8,10','3,5','10,3']);score=0;won=false;setScore(0);draw()}
+ function reset(){px=1;py=1;stars=new Set(['10,3','3,5','5,9','9,9','8,10']);score=0;won=false;setScore(0);draw()}
  function draw(){x.fillStyle='#0b1820';x.fillRect(0,0,480,480);for(let r=0;r<12;r++)for(let q=0;q<12;q++){const ch=map[r][q],xx=q*40,yy=r*40;x.fillStyle=ch==='#'?'#23465a':'#132b35';x.fillRect(xx+1,yy+1,38,38);if(ch==='E'){x.fillStyle='#34d399';x.fillRect(xx+9,yy+9,22,22)}if(stars.has(q+','+r)){x.fillStyle='#fbbf24';x.font='25px sans-serif';x.textAlign='center';x.fillText('★',xx+20,yy+27)}}x.fillStyle='#f9a8d4';x.beginPath();x.arc(px*40+20,py*40+20,12,0,Math.PI*2);x.fill();if(won){x.fillStyle='#0009';x.fillRect(0,0,480,480);x.fillStyle='#fff';x.font='bold 26px sans-serif';x.textAlign='center';x.fillText('You found the way!',240,225);x.font='15px sans-serif';x.fillText('Winter wonderland saved',240,255)}}
  function move(dx,dy){if(won)return;const nx=px+dx,ny=py+dy;if(nx<0||ny<0||ny>=12||nx>=12||map[ny][nx]==='#')return;px=nx;py=ny;if(stars.has(nx+','+ny)){stars.delete(nx+','+ny);score+=10;setScore(score)}if(map[ny][nx]==='E'&&stars.size===0)won=true;draw()}
  const actions={up:()=>move(0,-1),down:()=>move(0,1),left:()=>move(-1,0),right:()=>move(1,0),reset};attachButtons(actions);keyHandler=e=>{const k=e.key;if(k.startsWith('Arrow'))e.preventDefault();if(k==='ArrowUp'||k.toLowerCase()==='w')actions.up();if(k==='ArrowDown'||k.toLowerCase()==='s')actions.down();if(k==='ArrowLeft'||k.toLowerCase()==='a')actions.left();if(k==='ArrowRight'||k.toLowerCase()==='d')actions.right()};window.addEventListener('keydown',keyHandler);reset();cleanup=()=>{};
